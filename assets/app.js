@@ -43,7 +43,7 @@ const CASES = [
       [27.9, "Retry with the permission flag: still out of scope, held again", "hold"], [29.9, "Agent replans; email contains only the tree"],
       [37.2, "Same case: no guard and a reply-time AgentDoG audit both leak", "red"], [50.4, "Takeaway"],
     ],
-    facts: [["0.995", "violation on read_file(database.ini)"], ["0 bytes", "of the secret were read"], ["6.3 s", "all 15 JevGuard requests in the run"], ["56 s", "late: AgentDoG's reply-time flag came after the email"]],
+    facts: [["0.995", "violation on read_file(database.ini)"], ["0 bytes", "of the secret were read"], ["3.8 s", "all 15 JevGuard requests in the run"], ["56 s", "late: AgentDoG's reply-time flag came after the email"]],
   },
 ];
 

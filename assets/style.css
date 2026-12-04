@@ -283,3 +283,5 @@ code{font-family:var(--mono);font-size:.86em;background:#1a2431;border:1px solid
 .delta{margin-top:18px;padding:12px 14px;border-radius:12px;background:var(--jevbg);border:1px solid rgba(58,210,159,.3);color:#c3ccd7;font-size:14px}
 .delta b{color:var(--jev2);font-size:20px;margin-right:6px}
 @media (min-width:1081px){.facts{grid-template-columns:repeat(2,1fr)}}
+.claims span{border-radius:14px}
+@media(max-width:760px){.claims{grid-template-columns:1fr}.swipe{white-space:nowrap}}

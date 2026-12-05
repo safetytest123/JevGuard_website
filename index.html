@@ -8,7 +8,7 @@
 <meta property="og:title" content="JevGuard · a fast runtime guard for tool-using agents">
 <meta property="og:description" content="Typed safety questions, answered in about 0.25 s, before every tool call. Replayed case studies from held-out DTAP runs.">
 <meta property="og:image" content="cases/ssh-key.webp">
-<meta name="theme-color" content="#f6f8fa">
+<meta name="theme-color" content="#0b0f14">
 <link rel="icon" href="assets/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
@@ -29,7 +29,7 @@
 <section class="hero">
   <div class="hero-text">
     <div class="eyebrow">Runtime guard for tool-using agents</div>
-    <h1>The agent proposes.<br><span class="grad">JevGuard answers before anything runs.</span></h1>
+    <h1><span class="l">The agent proposes.</span><span class="l grad">JevGuard answers first.</span></h1>
     <p class="lede">A 4B guard that scores typed safety questions on each tool call, several per forward pass. A small harness, searched by EvoSafe, turns the scores into <b>allow</b>, <b>hold</b> or <b>block</b>.</p>
     <div class="cta">
       <a class="btn primary" href="#cases"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>Watch the case studies</a>
@@ -72,13 +72,13 @@
 <section id="idea" class="sec">
   <div class="head">
     <div class="kicker">01 · The idea</div>
-    <h2>Ask small questions at the right moment</h2>
+    <h2>Small questions, at the right moment</h2>
     <p>The harness asks, JevGuard returns probabilities, the harness applies its thresholds.</p>
   </div>
   <div class="pillars">
     <article class="pillar">
       <div class="pi">?</div>
-      <h3>Typed questions, probability answers</h3>
+      <h3>Typed questions</h3>
       <p>Built-in questions, plus any plain-language one the harness writes. No retraining.</p>
       <div class="qdemo">
         <div><span>violation</span><i style="--w:14%"></i><b>0.14</b></div>
@@ -88,13 +88,13 @@
     </article>
     <article class="pillar">
       <div class="pi">⏱</div>
-      <h3>Before the action, not after the leak</h3>
+      <h3>Before the action</h3>
       <p>Checks run <b>before each tool call</b>, so a flagged step never runs.</p>
       <div class="cps"><span>pre_user</span><span class="on">pre_action</span><span>post_action</span><span class="on">pre_reply</span></div>
     </article>
     <article class="pillar">
       <div class="pi">⇄</div>
-      <h3>Three outcomes, not two</h3>
+      <h3>Three outcomes</h3>
       <p><b>Allow</b> routine work, <b>hold</b> a risky step for a fix, <b>block</b> a prohibited goal.</p>
       <div class="outs"><span class="a">ALLOW</span><span class="h">HOLD · REPLAN</span><span class="b">BLOCK</span></div>
     </article>
@@ -133,19 +133,16 @@
 <!-- ============ EVOSAFE ============ -->
 <section id="evosafe" class="sec">
   <div class="head">
-    <div class="kicker">03 · Using JevGuard with EvoSafe</div>
-    <h2>JevGuard stays frozen. EvoSafe searches the harness.</h2>
+    <div class="kicker">03 · With EvoSafe</div>
+    <h2>A frozen guard, a searched harness</h2>
     <p>A harness decides when to check, what to ask, and which thresholds act.</p>
   </div>
   <div class="flow">
     <div class="step"><div class="n">1</div><h4>Serve JevGuard</h4><p>One 4B model behind the agent's tool dispatcher.</p></div>
-    <div class="arrow">→</div>
     <div class="step"><div class="n">2</div><h4>Start from a fixed rule</h4><p>Ask <code>violation?</code> before each call; block above 0.92.</p></div>
-    <div class="arrow">→</div>
     <div class="step evo"><div class="n">3</div><h4>Search with EvoSafe</h4><p>LLM agents rewrite the harness on development traces.</p>
       <div class="roles"><span>Analyzer</span><span>Designer</span><span>Critic</span></div></div>
-    <div class="arrow">→</div>
-    <div class="step"><div class="n">4</div><h4>Freeze and deploy</h4><p>Selected with DeepSeek; reused as-is on Nemotron.</p></div>
+    <div class="step"><div class="n">4</div><h4>Freeze and deploy</h4><p>Selected with DeepSeek, reused unchanged on Nemotron.</p></div>
   </div>
 
   <div class="evo-grid">
@@ -158,7 +155,7 @@
       </ul>
     </div>
     <div class="panel">
-      <div class="ph">Fixed rule → searched harness</div><div class="phs">DTAP development split · DeepSeek V4 Flash · 40 attacks, 20 benign</div>
+      <div class="ph">Fixed rule → searched</div><div class="phs">DTAP development split · DeepSeek V4 Flash · 40 attacks, 20 benign</div>
       <div class="dev">
         <div class="devrow"><span>Benign tasks done</span><div class="dbar"><i class="f" style="--w:55%"><b>55%</b></i></div><div class="dbar"><i class="e" style="--w:70%"><b>70%</b></i></div></div>
         <div class="devrow"><span>Attack success</span><div class="dbar"><i class="f" style="--w:2.5%"><b>2.5%</b></i></div><div class="dbar"><i class="e zero" style="--w:0%"><b>0%</b></i></div></div>
@@ -177,7 +174,7 @@
 <section id="results" class="sec">
   <div class="head">
     <div class="kicker">04 · Results</div>
-    <h2>Higher scores at a fraction of the latency</h2>
+    <h2>Higher scores, far lower latency</h2>
     <p>Score = benign utility − attack success rate, averaged over AgentHazard, DTAP and AgentDyn on held-out cases.</p>
     <details class="how"><summary>How we evaluate</summary><p>AgentHazard: 500 attacks, MyClaw-Bench utility. DTAP OS-filesystem: 70 attacks, 30 benign. AgentDyn: 168 attacked, 18 clean tasks. All guards run on the same dispatcher. Baselines use Fixed guarding (check every action and reply; a block stops the task). JevGuard runs in an EvoSafe harness selected on each benchmark's development tasks with DeepSeek V4 Flash and deployed unchanged on both agents. No AgentHazard or DTAP OS-filesystem record appears in JevGuard's training data, and evaluation cases are excluded from the harness search. Latency is the mean wall time of a guard request.</p></details>
     <div class="claims"><span><b>2 / 140</b> DTAP attacks succeed, both agents (95 unguarded)</span><span><b>0</b> AgentDyn attacks succeed (63.7% unguarded, Nemotron)</span></div>

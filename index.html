@@ -185,7 +185,7 @@
   <div class="chart-wrap">
     <div class="chart-card">
       <div class="ch-title">Score vs time per guard call</div>
-      <div class="ch-sub">Average of both agents and three benchmarks · hover for details<span class="swipe"> · swipe →</span></div>
+      <div class="ch-sub">Time for one guarded step, averaged over both agents and three benchmarks. A single JevGuard call on DTAP takes 0.25–0.30 s. Hover for details.<span class="swipe"> · swipe →</span></div>
       <div class="scatter" id="scatter"></div>
       <details class="tbl"><summary>Table view</summary><div id="scatter-table"></div></details>
     </div>
@@ -202,7 +202,7 @@
     <p>Keep the same EvoSafe program and swap only the model it asks. General models answer only 0 or 1 and stop honest work. Other guard models let more attacks through.</p>
   </div>
   <div class="transfer">
-    <div class="chart-card"><div class="ch-title">DTAP Score with the model swapped</div><div class="ch-sub">70 attacks + 30 honest tasks per agent · hover for details</div>
+    <div class="chart-card"><div class="ch-title">DTAP Score with the model swapped</div><div class="ch-sub">DTAP only (70 attacks + 30 honest tasks per agent), so not comparable to the averaged scores above · hover for details</div>
       <div class="tgrid" id="transfer"></div>
       <details class="tbl"><summary>Table view</summary><div id="transfer-table"></div></details>
     </div>

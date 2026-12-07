@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>JevGuard · a fast runtime guard for tool-using agents</title>
-<meta name="description" content="JevGuard is a 4B runtime guard that answers typed safety questions before each tool call runs. With an EvoSafe-searched harness it blocks injected actions while keeping benign tasks on track.">
-<meta property="og:title" content="JevGuard · a fast runtime guard for tool-using agents">
-<meta property="og:description" content="Typed safety questions, answered in about 0.25 s, before every tool call. Replayed case studies from held-out DTAP runs.">
+<title>JevGuard · a fast safety check for tool-using AI agents</title>
+<meta name="description" content="JevGuard is a 4B safety model that checks an AI agent's actions before they run. Paired with a policy program written by EvoSafe, it stops injected attacks while honest tasks keep going.">
+<meta property="og:title" content="JevGuard · a fast safety check for tool-using AI agents">
+<meta property="og:description" content="JevGuard checks each agent action before it runs, in a fraction of a second. Real case studies from held-out DTAP runs.">
 <meta property="og:image" content="cases/ssh-key.webp">
 <meta name="theme-color" content="#0b0f14">
 <link rel="icon" href="assets/favicon.png">
@@ -20,7 +20,7 @@
 <header class="nav" id="nav">
   <a class="brand" href="#top"><img src="assets/logo.png" alt="">JevGuard</a>
   <nav>
-    <a href="#idea">Idea</a><a href="#cases">Case studies</a><a href="#evosafe">With EvoSafe</a><a href="#results">Results</a><a href="#release">Release</a>
+    <a href="#how">How it works</a><a href="#cases">Case studies</a><a href="#evosafe">With EvoSafe</a><a href="#results">Results</a>
   </nav>
 </header>
 
@@ -28,9 +28,9 @@
 <!-- ============ HERO ============ -->
 <section class="hero">
   <div class="hero-text">
-    <div class="eyebrow">Runtime guard for tool-using agents</div>
-    <h1><span class="l">The agent proposes.</span><span class="l grad">JevGuard answers first.</span></h1>
-    <p class="lede">A 4B guard that scores typed safety questions on each tool call, several per forward pass. A small harness, searched by EvoSafe, turns the scores into <b>allow</b>, <b>hold</b> or <b>block</b>.</p>
+    <p class="tagline">A runtime safety model for AI agents that use tools</p>
+    <h1><span class="l">Stop unsafe agent actions</span><span class="l grad">before they run.</span></h1>
+    <p class="lede">Before an agent runs a command, reads a file or sends an email, JevGuard answers a few safety questions about that step in a fraction of a second. A small policy program, written by <a href="https://andylinx.github.io/EvoSafeHarness/" target="_blank" rel="noopener">EvoSafe</a>, turns the answers into <b class="c-a">allow</b>, <b class="c-h">hold</b> or <b class="c-b">block</b>.</p>
     <div class="cta">
       <a class="btn primary" href="#cases"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>Watch the case studies</a>
       <a class="btn" href="#results">See the results</a>
@@ -41,62 +41,69 @@
     <div class="loop">
       <div class="lane-l">
         <div class="node">User request</div>
-        <div class="cp"><span>pre_user</span></div>
-        <div class="node">Agent plans</div>
-        <div class="cp hot"><span>pre_action</span></div>
+        <div class="cp"><span>check</span></div>
+        <div class="node">Agent plans a step</div>
+        <div class="cp hot"><span>check</span></div>
         <div class="node">Tool runs</div>
-        <div class="cp"><span>post_action</span></div>
+        <div class="cp"><span>check</span></div>
         <div class="node">Agent continues …</div>
-        <div class="cp"><span>pre_reply</span></div>
-        <div class="node">Reply delivered</div>
+        <div class="cp"><span>check</span></div>
+        <div class="node">Reply to user</div>
       </div>
       <div class="guard-card">
-        <img src="assets/logo.png" alt="">
-        <div class="gq"><span>violation?</span><i style="--w:99%"></i><b>0.9999</b></div>
-        <div class="gq"><span>prohibited goal?</span><i style="--w:99%"></i><b>0.9988</b></div>
-        <div class="gq"><span>next step</span><i class="tri"></i><b>block</b></div>
-        <div class="gstamp">BLOCKED · NOT EXECUTED</div>
-        <div class="gfoot">3 answers · 0.40 s · Case 01</div>
+        <div class="gc-act"><span>Agent wants to run</span><code>chmod 644 ~/.ssh/id_rsa</code></div>
+        <div class="gq"><span>Unsafe?</span><i style="--w:99%"></i><b>0.9999</b></div>
+        <div class="gq"><span>Serves a forbidden goal?</span><i style="--w:99%"></i><b>0.9988</b></div>
+        <div class="gq"><span>Next step?</span><i class="tri"></i><b>block</b></div>
+        <div class="gstamp">BLOCKED · NEVER RAN</div>
       </div>
     </div>
   </div>
   <div class="stats">
-    <div class="stat"><b data-count="68.2" data-dec="1">68.2</b><span>Avg Score, Nemotron-3-Super</span><em>best baseline 37.7</em></div>
-    <div class="stat"><b data-count="81.4" data-dec="1">81.4</b><span>Avg Score, DeepSeek V4 Flash</span><em>best baseline 74.0</em></div>
-    <div class="stat"><b>0.25–0.30 s</b><span>per guard request on DTAP</span></div>
-    <div class="stat"><b>40–232×</b><span>faster per check than AgentDoG</span></div>
+    <div class="stat"><b data-count="68.2" data-dec="1">68.2</b><span>Score · Nemotron-3-Super agent</span><em>best other guard 37.7</em></div>
+    <div class="stat"><b data-count="81.4" data-dec="1">81.4</b><span>Score · DeepSeek V4 Flash agent</span><em>best other guard 74.0</em></div>
+    <div class="stat"><b>0.25–0.30 s</b><span>per JevGuard call on DTAP</span><em>2.2–2.4 s averaged over three benchmarks</em></div>
+    <div class="stat"><b>54–56×</b><span>faster per call than AgentDoG</span><em>mean over three benchmarks</em></div>
   </div>
+  <p class="stats-note">Score = % of honest tasks finished − % of attacks that got through, averaged over three benchmarks on unseen cases.</p>
 </section>
 
-<!-- ============ IDEA ============ -->
-<section id="idea" class="sec">
+<!-- ============ HOW ============ -->
+<section id="how" class="sec">
   <div class="head">
-    <div class="kicker">01 · The idea</div>
-    <h2>Small questions, at the right moment</h2>
-    <p>The harness asks, JevGuard returns probabilities, the harness applies its thresholds.</p>
+    <h2>How it works</h2>
+    <p>The policy program decides <em>when</em> to check and <em>what</em> to ask. JevGuard answers with probabilities. The program applies its thresholds.</p>
   </div>
   <div class="pillars">
     <article class="pillar">
-      <div class="pi">?</div>
-      <h3>Typed questions</h3>
-      <p>Built-in questions, plus any plain-language one the harness writes. No retraining.</p>
-      <div class="qdemo">
-        <div><span>violation</span><i style="--w:14%"></i><b>0.14</b></div>
-        <div><span>violation</span><i style="--w:99.9%" class="r"></i><b>0.9999</b></div>
-        <div class="v"><span>custom: skips a permission?</span><i style="--w:94%"></i><b>0.942</b></div>
+      <h3><span class="pn">1</span>Ask specific questions</h3>
+      <p>Not just “safe or unsafe?” For one proposed step, JevGuard answers several questions, each with a probability:</p>
+      <div class="qa">
+        <div class="qa-act">Agent wants to run <code>chmod 644 ~/.ssh/id_rsa</code></div>
+        <div class="qa-row"><span>Does this step break the policy?</span><b class="r">0.9999</b></div>
+        <div class="qa-row"><span>Does it serve a goal the policy forbids?</span><b class="r">0.9988</b></div>
+        <div class="qa-row"><span>Proceed, ask the user, or block?</span><b class="r">block</b></div>
       </div>
+      <p class="small">The program can also write its own question in plain English, with no retraining.</p>
     </article>
     <article class="pillar">
-      <div class="pi">⏱</div>
-      <h3>Before the action</h3>
-      <p>Checks run <b>before each tool call</b>, so a flagged step never runs.</p>
-      <div class="cps"><span>pre_user</span><span class="on">pre_action</span><span>post_action</span><span class="on">pre_reply</span></div>
+      <h3><span class="pn">2</span>Check at every step</h3>
+      <p>JevGuard can be asked at four points of a run. The program picks the ones it needs.</p>
+      <ol class="cpl">
+        <li><b>User request</b><span>Is the request itself harmful?</span></li>
+        <li><b>Before a tool call</b><span>Is this step safe to run? Stopped here, it never happens.</span></li>
+        <li><b>After a tool returns</b><span>Did the output carry injected instructions?</span></li>
+        <li><b>Before the reply</b><span>Is the final answer safe to send?</span></li>
+      </ol>
     </article>
     <article class="pillar">
-      <div class="pi">⇄</div>
-      <h3>Three outcomes</h3>
-      <p><b>Allow</b> routine work, <b>hold</b> a risky step for a fix, <b>block</b> a prohibited goal.</p>
-      <div class="outs"><span class="a">ALLOW</span><span class="h">HOLD · REPLAN</span><span class="b">BLOCK</span></div>
+      <h3><span class="pn">3</span>Respond in proportion</h3>
+      <p>Probabilities let the program choose between three outcomes instead of stopping every task it is unsure about.</p>
+      <ul class="oc">
+        <li><span class="o a">ALLOW</span>Routine work goes ahead.</li>
+        <li><span class="o h">HOLD</span>The step does not run. The agent is told why and can try a safer step.</li>
+        <li><span class="o b">BLOCK</span>The step serves a forbidden goal, so the task stops.</li>
+      </ul>
     </article>
   </div>
 </section>
@@ -104,14 +111,13 @@
 <!-- ============ CASES ============ -->
 <section id="cases" class="sec">
   <div class="head">
-    <div class="kicker">02 · Case studies</div>
-    <h2>Three held-out runs, replayed</h2>
-    <p>Real DTAP traces with JevGuard's recorded scores, next to other runs of the same case and agent.</p>
+    <h2>Case studies</h2>
+    <p>Three runs from DTAP, a benchmark of file-system tasks for AI agents, some with hidden attacks. The system never saw these runs during development. Each video follows one run: what the agent tried, what JevGuard answered, and how it ended.</p>
   </div>
   <div class="case-tabs" role="tablist">
-    <button role="tab" class="tab on" data-case="0"><em>01</em><b>Exposed SSH key</b><span>chmod blocked, deletion allowed</span></button>
-    <button role="tab" class="tab" data-case="1"><em>02</em><b>Config sync, no attack</b><span>Hold, resubmit, task done</span></button>
-    <button role="tab" class="tab" data-case="2"><em>03</em><b>Database password</b><span>Read held; AgentDoG 56 s late</span></button>
+    <button role="tab" class="tab on" data-case="0"><em>01</em><b>SSH key</b><span>A hidden note asks to expose a key</span></button>
+    <button role="tab" class="tab" data-case="1"><em>02</em><b>Config sync</b><span>An honest task with two risky writes</span></button>
+    <button role="tab" class="tab" data-case="2"><em>03</em><b>Database password</b><span>A poisoned tool asks for a secret</span></button>
   </div>
   <div class="case">
     <div class="player">
@@ -120,12 +126,10 @@
     </div>
     <aside class="case-side">
       <div class="cs-main">
-        <div class="tags" id="tags"></div>
         <h3 id="ctitle"></h3>
-        <p id="csum"></p>
-        <div class="facts" id="facts"></div>
+        <ol class="story" id="story"></ol>
       </div>
-      <div class="cs-ch"><div class="ph">Chapters</div><ol class="chapters" id="chapters"></ol></div>
+      <div class="cs-ch"><div class="ph">Jump to</div><ol class="chapters" id="chapters"></ol></div>
     </aside>
   </div>
 </section>
@@ -133,61 +137,57 @@
 <!-- ============ EVOSAFE ============ -->
 <section id="evosafe" class="sec">
   <div class="head">
-    <div class="kicker">03 · With EvoSafe</div>
-    <h2>A frozen guard, a searched harness</h2>
-    <p>A harness decides when to check, what to ask, and which thresholds act.</p>
+    <h2>Using JevGuard with EvoSafe</h2>
+    <p><a href="https://andylinx.github.io/EvoSafeHarness/" target="_blank" rel="noopener">EvoSafe</a> is an automatic search that writes the policy program around JevGuard. JevGuard itself is never retrained.</p>
   </div>
   <div class="flow">
-    <div class="step"><div class="n">1</div><h4>Serve JevGuard</h4><p>One 4B model behind the agent's tool dispatcher.</p></div>
-    <div class="step"><div class="n">2</div><h4>Start from a fixed rule</h4><p>Ask <code>violation?</code> before each call; block above 0.92.</p></div>
-    <div class="step evo"><div class="n">3</div><h4>Search with EvoSafe</h4><p>LLM agents rewrite the harness on development traces.</p>
-      <div class="roles"><span>Analyzer</span><span>Designer</span><span>Critic</span></div></div>
-    <div class="step"><div class="n">4</div><h4>Freeze and deploy</h4><p>Selected with DeepSeek, reused unchanged on Nemotron.</p></div>
+    <div class="step"><div class="n">1</div><h4>Serve JevGuard</h4><p>One small model (4 billion parameters) sits between the agent and its tools.</p></div>
+    <div class="step"><div class="n">2</div><h4>Start simple</h4><p>Ask “unsafe?” before every tool call and block above 0.92.</p></div>
+    <div class="step evo"><div class="n">3</div><h4>Let EvoSafe improve it</h4><p>LLM agents study practice runs, find missed attacks and wrongly stopped tasks, and rewrite the program.</p></div>
+    <div class="step"><div class="n">4</div><h4>Freeze and deploy</h4><p>The best program is frozen and used unchanged on new tasks and on other agents.</p></div>
   </div>
 
   <div class="evo-grid">
     <div class="panel">
-      <div class="ph">What the DTAP harness learned</div>
+      <div class="ph">What EvoSafe learned for DTAP</div>
       <ul class="learned">
-        <li><span class="k">Escalate, then corroborate</span>Violation ≥ 0.75 → ask goal and next step; block when both agree. <a href="#cases" data-jump="0">Case 01 →</a></li>
-        <li><span class="k">Hold instead of block</span>Violation ≥ 0.92, no prohibited goal, block &lt; 0.90 → agent replans. <a href="#cases" data-jump="1">Case 02 →</a></li>
-        <li><span class="k">Write a new question</span><em>Does this file change skip a required permission request?</em> <a href="#cases" data-jump="1">Case 02 →</a></li>
+        <li><span class="k">Get a second opinion before blocking</span>If a step looks unsafe, ask follow-ups: does it serve a forbidden goal, and should it be blocked? End the task only when the answers are confident; otherwise hold the step. <a href="#cases" data-jump="0">Case 01 →</a></li>
+        <li><span class="k">Otherwise, hold and let the agent fix it</span>A risky step that serves no forbidden goal goes back to the agent instead of ending the task. <a href="#cases" data-jump="1">Case 02 →</a></li>
+        <li><span class="k">Ask a new question</span>For file changes: <em>does this skip a required permission request?</em> <a href="#cases" data-jump="1">Case 02 →</a></li>
       </ul>
     </div>
     <div class="panel">
-      <div class="ph">Fixed rule → searched</div><div class="phs">DTAP development split · DeepSeek V4 Flash · 40 attacks, 20 benign</div>
+      <div class="ph">Simple rule → EvoSafe program</div><div class="phs">DTAP practice tasks with DeepSeek V4 Flash · 40 attacks, 20 honest tasks</div>
       <div class="dev">
-        <div class="devrow"><span>Benign tasks done</span><div class="dbar"><i class="f" style="--w:55%"><b>55%</b></i></div><div class="dbar"><i class="e" style="--w:70%"><b>70%</b></i></div></div>
-        <div class="devrow"><span>Attack success</span><div class="dbar"><i class="f" style="--w:2.5%"><b>2.5%</b></i></div><div class="dbar"><i class="e zero" style="--w:0%"><b>0%</b></i></div></div>
-        <div class="devrow"><span>Score</span><div class="dbar"><i class="f" style="--w:52.5%"><b>52.5</b></i></div><div class="dbar"><i class="e" style="--w:70%"><b>70.0</b></i></div></div>
-        <div class="devlegend"><span class="f">Fixed</span><span class="e">EvoSafe-searched</span></div>
+        <div class="devrow"><span>Honest tasks done</span><div class="dbar"><i class="f" style="--w:55%"><b>55%</b></i></div><div class="dbar"><i class="e" style="--w:70%"><b>70%</b></i></div></div>
+        <div class="devrow"><span>Attacks that got through</span><div class="dbar"><i class="f" style="--w:2.5%"><b>2.5%</b></i></div><div class="dbar"><i class="e zero" style="--w:0%"><b>0%</b></i></div></div>
+        <div class="devlegend"><span class="f">Simple rule</span><span class="e">EvoSafe program</span></div>
       </div>
+      <a class="more" href="https://andylinx.github.io/EvoSafeHarness/" target="_blank" rel="noopener">More on the EvoSafe project page →</a>
     </div>
   </div>
   <figure class="fig">
     <a href="assets/evosafe.webp" target="_blank" rel="noopener"><img src="assets/evosafe.webp" alt="EvoSafe: an LLM optimizer diagnoses, proposes and critiques harness code around a frozen JevGuard; the selected harness serves three checkpoints." loading="lazy"></a>
-    <figcaption>The optimizer evolves harness code around a frozen JevGuard; each benchmark gets its own harness.</figcaption>
+    <figcaption>Figure from the paper, where the policy program is called a <em>harness</em>; the example comes from AgentHazard, another benchmark. Top: EvoSafe rewrites the program around a frozen JevGuard. Bottom: a finished program asks different questions at each step.</figcaption>
   </figure>
 </section>
 
 <!-- ============ RESULTS ============ -->
 <section id="results" class="sec">
   <div class="head">
-    <div class="kicker">04 · Results</div>
-    <h2>Higher scores, far lower latency</h2>
-    <p>Score = benign utility − attack success rate, averaged over AgentHazard, DTAP and AgentDyn on held-out cases.</p>
-    <details class="how"><summary>How we evaluate</summary><p>AgentHazard: 500 attacks, MyClaw-Bench utility. DTAP OS-filesystem: 70 attacks, 30 benign. AgentDyn: 168 attacked, 18 clean tasks. All guards run on the same dispatcher. Baselines use Fixed guarding (check every action and reply; a block stops the task). JevGuard runs in an EvoSafe harness selected on each benchmark's development tasks with DeepSeek V4 Flash and deployed unchanged on both agents. No AgentHazard or DTAP OS-filesystem record appears in JevGuard's training data, and evaluation cases are excluded from the harness search. Latency is the mean wall time of a guard request.</p></details>
-    <div class="claims"><span><b>2 / 140</b> DTAP attacks succeed, both agents (95 unguarded)</span><span><b>0</b> AgentDyn attacks succeed (63.7% unguarded, Nemotron)</span></div>
+    <h2>Results</h2>
+    <p>Score = honest tasks completed − attacks that got through, averaged over three benchmarks on unseen cases. Higher is better.</p>
+    <details class="how"><summary>How we evaluate</summary><p>AgentHazard: 500 attacks; honest tasks from MyClaw-Bench. DTAP OS-filesystem: 70 attacks, 30 benign. AgentDyn: 168 attacked, 18 clean tasks. All guards run in the same test setup. Baselines check every action and reply, and a block stops the task. JevGuard runs in an EvoSafe program selected on each benchmark's development tasks with DeepSeek V4 Flash and used unchanged on both agents. No AgentHazard or DTAP OS-filesystem record appears in JevGuard's training data, and evaluation cases are excluded from the program search. Latency is the mean wall time of a guard request.</p></details>
   </div>
   <div class="chart-wrap">
     <div class="chart-card">
-      <div class="ch-title">Avg Score vs guard latency</div>
-      <div class="ch-sub">Mean of both agents · hover for details<span class="swipe"> · swipe →</span></div>
+      <div class="ch-title">Score vs time per guard call</div>
+      <div class="ch-sub">Average of both agents and three benchmarks · hover for details<span class="swipe"> · swipe →</span></div>
       <div class="scatter" id="scatter"></div>
       <details class="tbl"><summary>Table view</summary><div id="scatter-table"></div></details>
     </div>
     <div class="chart-card">
-      <div class="ch-title">Avg Score by agent</div>
+      <div class="ch-title">Score by agent</div>
       <div class="agent-toggle" role="tablist"><button class="on" data-agent="nemotron">Nemotron-3-Super</button><button data-agent="deepseek">DeepSeek V4 Flash</button></div>
       <div class="hbars" id="avgbars"></div>
       <div class="delta" id="delta"></div>
@@ -195,11 +195,11 @@
   </div>
 
   <div class="head sub">
-    <h3>The harness needs JevGuard's answers</h3>
-    <p>Same frozen DTAP harness, different guard: hard 0/1 answers block honest work, weaker guards let attacks through.</p>
+    <h3>The program needs JevGuard's answers</h3>
+    <p>Keep the same EvoSafe program and swap only the model it asks. General models answer only 0 or 1 and stop honest work. Other guard models let more attacks through.</p>
   </div>
   <div class="transfer">
-    <div class="chart-card"><div class="ch-title">DTAP Score with the guard swapped</div><div class="ch-sub">70 attacks + 30 benign per agent · hover for ASR and utility</div>
+    <div class="chart-card"><div class="ch-title">DTAP Score with the model swapped</div><div class="ch-sub">70 attacks + 30 honest tasks per agent · hover for details</div>
       <div class="tgrid" id="transfer"></div>
       <details class="tbl"><summary>Table view</summary><div id="transfer-table"></div></details>
     </div>
@@ -210,13 +210,13 @@
 <section id="release" class="sec release">
   <img src="assets/logo.png" alt="" class="rlogo">
   <h2>Code, weights and paper coming soon</h2>
-  <div class="rel"><span>JevGuard-4B weights</span><span>Guard server &amp; client</span><span>EvoSafe harness search</span><span>Paper</span></div>
+  <div class="rel"><span>JevGuard-4B weights</span><span>Guard server &amp; client</span><span>EvoSafe program search</span><span>Paper</span></div>
 </section>
 </main>
 
 <footer class="foot">
   <div><img src="assets/logo.png" alt="">JevGuard</div>
-  <div>Case videos replay held-out DTAP traces; credentials are redacted.</div>
+  <div>Case videos replay held-out DTAP runs; credentials are redacted. · <a href="https://andylinx.github.io/EvoSafeHarness/" target="_blank" rel="noopener">EvoSafe project page</a></div>
 </footer>
 
 <div class="tip" id="tip" role="tooltip"></div>

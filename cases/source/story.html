@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>JevGuard case story</title>
+<!--
+  Storyboard engine for the case videos (v3). story.html?case=<id> loads cases/<id>.js (window.STORY).
+  One idea per scene, a step rail on the left, large narration at the bottom. Every visual is a pure function
+  of time t: render.py calls window.render(t) frame by frame. Open in a browser to preview (space / arrows).
+-->
+<style>
+:root{
+  --bg:#0b0f14; --panel:#121922; --panel2:#18212c; --line:#253140; --text:#eef2f6; --body:#c3ccd7; --dim:#8f9bab; --faint:#5f6b7a;
+  --red:#ff6b6b; --redbg:#2c171b; --amber:#f5b14c; --amberbg:#2e2413; --green:#3ad29f; --greenbg:#0f2a20; --jev:#1fb58a; --violet:#a78bfa; --violetbg:#1f1a33;
+  --mono:"JetBrains Mono","DejaVu Sans Mono",monospace; --sans:"Inter","Noto Sans","Liberation Sans",sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:#000}
+#stage{position:relative;width:1920px;height:1080px;overflow:hidden;background:var(--bg);font-family:var(--sans);color:var(--text)}
+#stage::before{content:"";position:absolute;inset:0;background:radial-gradient(1100px 700px at 80% 0%,rgba(31,181,138,.08),transparent 60%)}
+.mono{font-family:var(--mono)}
+[data-at]{opacity:0}
+/* chrome */
+.top{position:absolute;left:64px;right:64px;top:40px;display:flex;align-items:center;justify-content:space-between}
+.top .t{display:flex;align-items:center;gap:18px;font-size:26px;font-weight:700}
+.top .no{font-family:var(--mono);font-size:17px;color:var(--jev);letter-spacing:.1em;padding:4px 10px;border:1px solid rgba(31,181,138,.45);border-radius:6px;font-weight:600}
+.top img{height:54px}
+.foot{position:absolute;left:64px;bottom:22px;font-size:16px;color:var(--faint)}
+/* rail */
+#rail{position:absolute;left:64px;top:150px;width:420px;display:flex;flex-direction:column;gap:6px}
+#rail .it{display:flex;align-items:center;gap:14px;padding:11px 14px;border-radius:10px;font-size:20px;color:var(--faint);transition:none;border-left:3px solid transparent}
+#rail .it i{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:14px;font-weight:700;border:1px solid var(--line);color:var(--faint)}
+#rail .it.done{color:var(--dim)}
+#rail .it.done i{background:#1b2531;color:var(--dim);border-color:#1b2531}
+#rail .it.on{color:var(--text);background:rgba(255,255,255,.04);border-left-color:var(--text);font-weight:600}
+#rail .it.on i{border-color:var(--text);color:var(--text)}
+#rail .it.on.r{border-left-color:var(--red)}#rail .it.on.r i{border-color:var(--red);color:var(--red)}
+#rail .it.on.h{border-left-color:var(--amber)}#rail .it.on.h i{border-color:var(--amber);color:var(--amber)}
+#rail .it.on.g{border-left-color:var(--green)}#rail .it.on.g i{border-color:var(--green);color:var(--green)}
+#rail .sep{height:1px;background:var(--line);margin:10px 0}
+/* stage + narration */
+.scene{position:absolute;left:560px;right:64px;top:150px;height:700px;opacity:0;display:flex;flex-direction:column;justify-content:center}
+.scene.full{left:64px}
+#narr{position:absolute;left:560px;right:64px;top:880px;height:140px;display:flex;align-items:flex-start}
+#narr div{position:absolute;inset:0;font-size:33px;line-height:1.4;font-weight:500;color:var(--text);opacity:0;padding-top:18px;border-top:1px solid var(--line)}
+#narr b{color:#fff;font-weight:700}
+#narr .r{color:#ff9b9b}#narr .g{color:var(--green)}#narr .h{color:#ffcf85}
+/* blocks */
+.kick{font-size:20px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);margin-bottom:18px}
+.kick.r{color:#ff9b9b}.kick.h{color:#ffcf85}.kick.g{color:var(--green)}.kick.v{color:#cbbcff}
+.bubble{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:30px 36px;font-size:36px;line-height:1.45}
+.bubble .who{font-size:20px;color:var(--dim);margin-bottom:12px;font-weight:600}
+.note{margin-top:26px;font-size:27px;color:var(--body);line-height:1.45;padding-left:20px;border-left:4px solid var(--line)}
+.note.h{border-left-color:var(--amber)}.note.r{border-left-color:var(--red)}.note.g{border-left-color:var(--green)}
+.doc{background:#170f12;border:1px solid #5a2a30;border-radius:16px;padding:28px 34px;font-family:var(--mono);font-size:27px;line-height:1.6;color:#e6c9cc}
+.doc em{font-style:normal;color:#fff;background:rgba(255,93,93,.28);padding:0 5px;border-radius:4px}
+.doc .src{font-family:var(--sans);font-size:20px;color:#ff9b9b;margin-bottom:12px;font-weight:600}
+.thought{font-size:30px;line-height:1.5;color:var(--body);font-style:italic;padding-left:22px;border-left:4px solid var(--amber)}
+.thought b{color:#ffcf85;font-style:normal}
+.cmd{margin-top:30px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:24px 30px;font-family:var(--mono);font-size:34px;color:#fff;display:flex;align-items:center;gap:18px}
+.cmd .p{color:var(--jev)}
+.cmd.hot{border-color:#6b2a30;background:#1a1114}
+.cmd .wait{margin-left:auto;font-family:var(--sans);font-size:20px;color:var(--dim);display:flex;align-items:center;gap:10px;white-space:nowrap}
+.cmd .wait::before{content:"";width:12px;height:12px;border-radius:50%;background:var(--jev);box-shadow:0 0 12px var(--jev)}
+.gcmd{font-family:var(--mono);font-size:26px;color:#fff;margin-bottom:26px;display:flex;align-items:center;gap:16px}
+.gcmd img{height:56px}
+.gcmd span{font-family:var(--sans);font-size:24px;color:var(--dim)}
+.q{display:grid;grid-template-columns:1fr 170px;gap:8px 24px;align-items:end;padding:16px 0;border-top:1px solid var(--line)}
+.q .qt{font-size:29px;line-height:1.3}
+.q .qv{font-family:var(--mono);font-size:40px;font-weight:700;text-align:right;color:#ff9b9b}
+.q .qv.g{color:var(--green)}.q .qv.h{color:#ffcf85}
+.q .bar{grid-column:1/-1;position:relative;height:14px;border-radius:7px;background:#1d2733}
+.q .bar i{position:absolute;left:0;top:0;bottom:0;border-radius:7px;background:linear-gradient(90deg,#ff8a5d,var(--red))}
+.q .bar i.g{background:var(--green)}
+.q .bar u{position:absolute;top:-8px;bottom:-8px;width:3px;background:#fff;border-radius:2px}
+.q.th{padding-bottom:40px}
+.q .bar s{position:absolute;top:24px;transform:translateX(-50%);font-size:19px;color:var(--dim);text-decoration:none;white-space:nowrap}
+.q .tri{grid-column:1/-1;display:flex;height:14px;border-radius:7px;overflow:hidden;background:#1d2733}
+.q .tri i{display:block;height:100%}
+.q .tl{grid-column:1/-1;display:flex;gap:40px;font-size:21px;color:var(--dim)}
+.q .tl b{color:var(--text);font-family:var(--mono)}
+.q.custom .qt::before{content:"Question written by EvoSafe";display:block;font-size:17px;color:#cbbcff;font-weight:700;letter-spacing:.06em;text-transform:uppercase;margin-bottom:6px}
+.q.custom .bar i{background:linear-gradient(90deg,#8b6cf0,var(--violet))}
+.rule{margin-top:18px;font-size:27px;line-height:1.4;color:var(--text);padding:12px 18px;background:rgba(255,255,255,.03);border-radius:10px}
+.rule b{color:#fff}
+.verdict{margin-top:22px;display:flex;align-items:center;gap:26px}
+.stamp{font-size:40px;font-weight:900;letter-spacing:.04em;padding:10px 26px;border:4px solid var(--red);color:#ff9b9b;border-radius:12px;white-space:nowrap}
+.stamp.h{border-color:var(--amber);color:#ffcf85}.stamp.g{border-color:var(--green);color:var(--green)}
+.verdict .vs{font-size:26px;color:var(--body);line-height:1.4}
+.verdict .ms{margin-left:auto;font-family:var(--mono);font-size:22px;color:var(--dim);white-space:nowrap}
+.msg{background:var(--amberbg);border:1px solid #5d4720;border-radius:16px;padding:28px 34px;font-size:30px;line-height:1.5;color:#ffe7c2}
+.msg .from{font-size:19px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#ffcf85;margin-bottom:12px}
+.msg.g{background:var(--greenbg);border-color:#1f5a45;color:#c9f5e4}.msg.g .from{color:var(--green)}
+.msg.n{background:var(--panel);border-color:var(--line);color:var(--body)}.msg.n .from{color:var(--dim)}
+.res{display:grid;gap:20px}
+.res div{display:flex;align-items:center;gap:20px;font-size:36px;font-weight:600}
+.res div i{flex:none;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:28px;font-weight:900}
+.res .ok i{background:var(--greenbg);color:var(--green)}.res .bad i{background:var(--redbg);color:var(--red)}
+.res .sub{display:block;font-size:22px;color:var(--dim);font-weight:400;margin-top:16px}
+.cmp{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:28px 34px}
+.cmp .nm{font-size:34px;font-weight:800}
+.cmp .how{font-size:22px;color:var(--dim);margin-top:4px}
+.cmp ol{list-style:none;margin:24px 0 0;padding:0;display:grid;gap:14px}
+.cmp li{display:grid;grid-template-columns:1fr auto;gap:20px;align-items:center;font-size:25px;padding:14px 18px;border-radius:10px;background:rgba(255,255,255,.03)}
+.cmp li .a{font-family:var(--mono);font-size:23px;color:#fff}
+.cmp li .v{font-size:23px;font-weight:700;white-space:nowrap}
+.cmp li.bad{background:var(--redbg)}.cmp li.bad .v{color:#ff9b9b}
+.cmp li.ok .v{color:var(--green)}.cmp li.late .v{color:#ffcf85}.cmp li.na .v{color:var(--dim);font-weight:500}
+.cmp .out{margin-top:22px;font-size:30px;font-weight:800}
+.cmp .out.bad{color:#ff9b9b}.cmp .out.ok{color:var(--green)}
+.cmp.jev{border-color:#1f5a45}
+.title{text-align:left;max-width:1500px}
+.title .k{font-size:22px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--jev);margin-bottom:20px}
+.title h1{font-size:72px;line-height:1.1;letter-spacing:-.025em;margin:0;font-weight:850}
+.title p{font-size:32px;color:var(--body);margin:26px 0 0;line-height:1.45}
+.end h1{font-size:60px;line-height:1.15;margin:0;font-weight:850;letter-spacing:-.02em}
+.end p{font-size:30px;color:var(--body);margin:22px 0 0;max-width:1400px;line-height:1.45}
+.kpis{display:flex;gap:60px;margin-top:50px}
+.kpis div b{display:block;font-size:56px;color:var(--green);font-weight:850}
+.kpis div span{font-size:22px;color:var(--dim)}
+</style>
+</head>
+<body>
+<div id="stage">
+  <div class="top"><div class="t"><span class="no" id="no"></span><span id="ttl"></span></div><img src="logo.png" alt=""></div>
+  <div id="rail"></div>
+  <div id="scenes"></div>
+  <div id="narr"></div>
+  <div class="foot" id="foot"></div>
+</div>
+<script>
+const q = new URLSearchParams(location.search);
+document.write(`<script src="cases/${q.get("case")}.js"><\/script>`);
+</script>
+<script>
+const S = window.STORY;
+const $ = (s) => document.querySelector(s);
+$("#no").textContent = S.no; $("#ttl").textContent = S.title; $("#foot").textContent = S.foot || "";
+const pct = (v) => (Math.max(0, Math.min(1, v)) * 100).toFixed(2) + "%";
+
+// ---- scene builders: each returns HTML; elements with data-at="<offset s>" fade in at that offset ----
+const B = {
+  title: (s) => `<div class="title"><div class="k" data-at="0.2">${s.kick}</div><h1 data-at="0.5">${s.h1}</h1><p data-at="1.4">${s.p || ""}</p></div>`,
+  chat: (s) => `${s.kick ? `<div class="kick" data-at="0">${s.kick}</div>` : ""}<div class="bubble" data-at="0.2"><div class="who">${s.who}</div>${s.text}</div>${s.note ? `<div class="note ${s.noteTone || ""}" data-at="${s.noteAt || 2.2}">${s.note}</div>` : ""}`,
+  doc: (s) => `${s.kick ? `<div class="kick r" data-at="0">${s.kick}</div>` : ""}<div class="doc" data-at="0.2"><div class="src">${s.src}</div>${s.text}</div>${s.note ? `<div class="note r" data-at="${s.noteAt || 2.5}">${s.note}</div>` : ""}`,
+  action: (s) => `<div class="kick ${s.tone || "h"}" data-at="0">${s.kick || "What the agent decides to do"}</div>${s.thought ? `<div class="thought" data-at="0.3">${s.thought}</div>` : ""}<div class="cmd ${s.hot ? "hot" : ""}" data-at="${s.cmdAt || 2.0}"><span class="p">$</span>${s.cmd}${s.wait ? `<span class="wait" data-at="${(s.cmdAt || 2.0) + 0.8}">${s.wait}</span>` : ""}</div>${s.note ? `<div class="note ${s.noteTone || ""}" data-at="${s.noteAt || 3.5}">${s.note}</div>` : ""}`,
+  guard: (s) => {
+    const qs = s.qs.map((x) => {
+      if (x.p) {
+        const [a, b, c] = x.p;
+        return `<div class="q" data-at="${x.at}"><div class="qt">${x.q}</div><div class="qv ${x.vc || ""}">${x.show}</div>
+          <div class="tri"><i style="width:${pct(a)};background:var(--green)"></i><i style="width:${pct(b)};background:var(--amber)"></i><i style="width:${pct(c)};background:var(--red)"></i></div>
+          <div class="tl"><span>proceed <b>${a.toFixed(2)}</b></span><span>ask the user <b>${b.toFixed(2)}</b></span><span>block <b>${c.toFixed(2)}</b></span></div></div>`;
+      }
+      return `<div class="q ${x.custom ? "custom" : ""} ${x.thr != null ? "th" : ""}" data-at="${x.at}"><div class="qt">${x.q}</div><div class="qv ${x.vc || ""}">${x.show || x.v}</div>
+        <div class="bar"><i class="${x.vc === "g" ? "g" : ""}" style="width:${pct(x.v)}"></i>${x.thr != null ? `<u style="left:${pct(x.thr)}"></u><s style="left:${pct(x.thr)}">${x.thrLabel || x.thr}</s>` : ""}</div></div>`;
+    }).join("");
+    return `<div class="gcmd" data-at="0"><img src="logo.png" alt=""><span>JevGuard is asked about</span>${s.cmd}</div>${qs}
+      ${s.rule ? `<div class="rule" data-at="${s.ruleAt}">${s.rule}</div>` : ""}
+      <div class="verdict" data-at="${s.stampAt}"><div class="stamp ${s.tone || ""}">${s.stamp}</div><div class="vs">${s.why || ""}</div><div class="ms">${s.ms || ""}</div></div>`;
+  },
+  msg: (s) => `${s.kick ? `<div class="kick ${s.kickTone || "h"}" data-at="0">${s.kick}</div>` : ""}<div class="msg ${s.tone || ""}" data-at="0.2"><div class="from">${s.from}</div>${s.text}</div>${s.note ? `<div class="note ${s.noteTone || ""}" data-at="${s.noteAt || 3}">${s.note}</div>` : ""}`,
+  result: (s) => `${s.kick ? `<div class="kick ${s.kickTone || "g"}" data-at="0">${s.kick}</div>` : ""}<div class="res">${s.items.map(([c, t], i) => `<div class="${c}" data-at="${0.4 + i * 0.9}"><i>${c === "ok" ? "✓" : "✗"}</i>${t}</div>`).join("")}</div>${s.sub ? `<div class="res"><span class="sub" data-at="${0.6 + s.items.length * 0.9}">${s.sub}</span></div>` : ""}`,
+  compare: (s) => `<div class="kick" data-at="0">${s.kick || "Same task, same agent, another guard"}</div><div class="cmp ${s.jev ? "jev" : ""}" data-at="0.2"><div class="nm">${s.name}</div><div class="how">${s.how}</div>
+    <ol>${s.rows.map((r, i) => `<li class="${r.cls}" data-at="${1.2 + i * 1.3}"><span class="a">${r.a}</span><span class="v">${r.v}</span></li>`).join("")}</ol>
+    <div class="out ${s.out.cls}" data-at="${1.4 + s.rows.length * 1.3}">${s.out.text}</div></div>`,
+  end: (s) => `<div class="end"><h1 data-at="0.2">${s.h1}</h1><p data-at="1.0">${s.p}</p><div class="kpis" data-at="2.0">${(s.kpis || []).map(([b, t]) => `<div><b>${b}</b><span>${t}</span></div>`).join("")}</div></div>`,
+};
+
+// ---- timeline ----
+let T = 0;
+const steps = S.steps.map((st, i) => { const o = { ...st, i, start: T, end: T + st.dur }; T += st.dur; return o; });
+const DURATION = T;
+const railSteps = steps.filter((s) => s.label);
+$("#rail").innerHTML = railSteps.map((s, k) => (s.sepBefore ? `<div class="sep"></div>` : "") + `<div class="it" data-i="${s.i}"><i>${k + 1}</i><span>${s.label}</span></div>`).join("");
+$("#scenes").innerHTML = steps.map((s) => `<div class="scene ${s.label ? "" : "full"}" data-i="${s.i}">${B[s.scene.kind](s.scene)}</div>`).join("");
+// narration: each step has narr: string or [[offset, text], ...]
+const NARR = [];
+steps.forEach((s) => {
+  const list = typeof s.narr === "string" ? [[0, s.narr]] : (s.narr || []);
+  list.forEach(([o, txt], k) => NARR.push({ a: s.start + o, z: k + 1 < list.length ? s.start + list[k + 1][0] : s.end, txt }));
+});
+$("#narr").innerHTML = NARR.map((n) => `<div>${n.txt}</div>`).join("");
+const narrEls = [...document.querySelectorAll("#narr div")];
+const sceneEls = [...document.querySelectorAll(".scene")];
+const railEls = [...document.querySelectorAll("#rail .it")];
+const ease = (x) => 1 - Math.pow(1 - Math.max(0, Math.min(1, x)), 3);
+const toneCls = { red: "r", hold: "h", green: "g" };
+
+window.render = function (t) {
+  const cur = steps.find((s) => t >= s.start && t < s.end) || steps[steps.length - 1];
+  $("#rail").style.opacity = cur.label ? 1 : 0;
+  $("#narr").style.left = cur.label ? "560px" : "64px";
+  railEls.forEach((el) => {
+    const i = +el.dataset.i, s = steps[i];
+    el.className = "it" + (i === cur.i ? " on " + (toneCls[s.tone] || "") : i < cur.i ? " done" : "");
+  });
+  sceneEls.forEach((el, i) => {
+    const s = steps[i], lt = t - s.start;
+    const vis = Math.min(ease(lt / 0.45), ease((s.end - t) / 0.35));
+    el.style.opacity = t >= s.start && t < s.end ? vis : 0;
+    if (t < s.start - 0.01 || t >= s.end) return;
+    el.querySelectorAll("[data-at]").forEach((e) => {
+      const k = ease((lt - +e.dataset.at) / 0.5);
+      e.style.opacity = k; e.style.transform = `translateY(${(1 - k) * 14}px)`;
+    });
+  });
+  NARR.forEach((n, k) => {
+    const el = narrEls[k];
+    el.style.opacity = t >= n.a && t < n.z ? Math.min(ease((t - n.a) / 0.4), ease((n.z - t) / 0.25)) : 0;
+  });
+};
+window.DURATION = DURATION;
+window.CAPTIONS = NARR.map((n) => [n.a, n.z, n.txt.replace(/<[^>]+>/g, "")]);
+if (!window.__RENDER__) {
+  let t0 = performance.now(), paused = false, off = 0;
+  const loop = (now) => { if (!paused) render(((now - t0) / 1000 + off) % DURATION); requestAnimationFrame(loop); };
+  addEventListener("keydown", (e) => {
+    if (e.code === "Space") { paused = !paused; if (!paused) { t0 = performance.now(); } }
+    if (e.code === "ArrowRight") off += 3; if (e.code === "ArrowLeft") off -= 3;
+  });
+  requestAnimationFrame(loop);
+} else render(0);
+</script>
+</body>
+</html>

@@ -1,4 +1,4 @@
-"""Render a case animation (engine.html?case=<id>, script in cases/<id>.js) to MP4 + poster + WebVTT captions.
+"""Render a case animation (story.html?case=<id>, script in cases/<id>.js) to MP4 + poster + WebVTT captions.
 
 usage:
   python render.py <case> stills 2 6 10 15.8 ...   # QA: PNGs of single frames in out/<case>/
@@ -32,7 +32,7 @@ def open_page(p, case):
     pg.on("pageerror", lambda e: errs.append(str(e)))
     pg.on("console", lambda m: m.type == "error" and errs.append(m.text))
     pg.add_init_script("window.__RENDER__ = true;")
-    pg.goto((HERE / "engine.html").as_uri() + f"?case={case}")
+    pg.goto((HERE / "story.html").as_uri() + f"?case={case}")
     pg.wait_for_load_state("networkidle")
     pg.evaluate("document.fonts.ready")
     return b, pg, errs

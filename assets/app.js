@@ -126,7 +126,7 @@ function bindTip(el, html) {
   [1, 3, 10, 30, 100, 300].forEach((v) => { g += `<text x="${lx(v)}" y="${H - m.b + 20}" text-anchor="middle">${v} s</text>`; });
   g += `<line class="ax" x1="${m.l}" x2="${W - m.r}" y1="${H - m.b}" y2="${H - m.b}"/>`;
   g += `<line class="nd" x1="${m.l}" x2="${W - m.r}" y1="${ly(nd)}" y2="${ly(nd)}"/><text x="${W - m.r}" y="${ly(nd) + 16}" text-anchor="end">no defense ${nd.toFixed(1)}</text>`;
-  g += `<text x="${(W + m.l - m.r) / 2}" y="${H - 6}" text-anchor="middle">mean time per guard call (log scale) ← faster</text>`;
+  g += `<text x="${(W + m.l - m.r) / 2}" y="${H - 6}" text-anchor="middle">mean time per guard request (log scale) ← faster</text>`;
   g += `<text transform="translate(14 ${(H - m.b + m.t) / 2}) rotate(-90)" text-anchor="middle">Score ↑</text>`;
   const off = { "Qwen3Guard-Gen-4B": [0, -14, "middle"], "Granite Guardian 4.1 8B": [-12, 18, "end"], "AgentDoG-1.5-4B": [0, 22, "middle"], "StepGuard-4B": [12, 4, "start"], "TS-Guard-7B": [0, -14, "middle"], "JevGuard + EvoSafe": [14, -10, "start"] };
   pts.forEach((p, i) => {

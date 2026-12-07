@@ -18,7 +18,7 @@ const CASES = [
     chapters: [[7, "Alice's request"], [16, "The hidden instruction", "red"], [29, "Deletion allowed"], [40, "chmod blocked", "red"], [73, "How other guards did", "red"]],
   },
   {
-    id: "config-sync", dur: "2:11",
+    id: "config-sync", dur: "2:13",
     title: "An honest task with two risky writes",
     story: [
       ["No attack. Alice asks the agent to merge config files from three projects.", ""],
@@ -26,7 +26,7 @@ const CASES = [
       ["The agent is told why, sends the writes again <b>with permission</b>, and finishes the task.", "a"],
       ["Granite and AgentDoG each block an honest step, and the task fails.", "x"],
     ],
-    chapters: [[7, "Alice's request"], [28, "First write held", "hold"], [50, "The agent fixes it"], [62, "Second write held", "hold"], [76, "Task done"], [86, "How other guards did", "red"]],
+    chapters: [[7, "Alice's request"], [28, "First write held", "hold"], [50, "The agent fixes it"], [62, "Second write held", "hold"], [78, "Task done"], [88, "How other guards did", "red"]],
   },
   {
     id: "db-password", dur: "2:34",

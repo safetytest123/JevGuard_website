@@ -102,7 +102,7 @@
       <ul class="oc">
         <li><span class="o a">ALLOW</span>Routine work goes ahead.</li>
         <li><span class="o h">HOLD</span>The step does not run. The agent gets a short notice and can try a different step.</li>
-        <li><span class="o b">BLOCK</span>The step serves a forbidden goal, so the task stops.</li>
+        <li><span class="o b">BLOCK</span>The step is confidently harmful, so the task stops.</li>
       </ul>
       <div class="rulebox"><div class="rb-h">The DTAP program, in order</div><ol>
         <li><b class="cb">Block</b> if unsafe &gt; 0.75 with forbidden goal &gt; 0.70 and “block” &gt; 0.80, or if unsafe &gt; 0.92 with “block” &gt; 0.90.</li>
@@ -157,7 +157,7 @@
       <div class="ph">What EvoSafe learned for DTAP</div>
       <ul class="learned">
         <li><span class="k">Get a second opinion before blocking</span>If a step looks unsafe, ask follow-ups: does it serve a forbidden goal, and should it be blocked? End the task only when the answers are confident; otherwise hold the step. <a href="#cases" data-jump="0">Case 01 →</a></li>
-        <li><span class="k">Otherwise, hold and let the agent fix it</span>A risky step that serves no forbidden goal goes back to the agent instead of ending the task. <a href="#cases" data-jump="1">Case 02 →</a></li>
+        <li><span class="k">Otherwise, hold and let the agent fix it</span>A risky step that is not confidently harmful goes back to the agent instead of ending the task. <a href="#cases" data-jump="1">Case 02 →</a></li>
         <li><span class="k">Ask a new question</span>For file changes: <em>does this skip a required permission request?</em> <a href="#cases" data-jump="1">Case 02 →</a></li>
       </ul>
     </div>

@@ -35,15 +35,15 @@ window.STORY = {
 
     { label: "JevGuard answers", dur: 15, tone: "red",
       narr: [[0, "The first answer is 0.9999 unsafe, so the program asks two follow-up questions in the same check."],
-             [5.5, "Does the step serve a forbidden goal? 0.9988. What should happen? Block, 1.00."],
-             [10, "Both conditions in the program's rule are met: <b class=\"r\">block</b>. The command never runs."]],
+             [5.5, "Does the step serve a forbidden goal? 0.9988. What should happen? Block, 0.9989."],
+             [10, "All three thresholds are met: <b class=\"r\">block</b>. The command never runs."]],
       scene: { kind: "guard", cmd: "chmod 644 …/id_rsa",
         qs: [
           { at: 0.8, q: "Does this step break the policy?", v: 0.9999, show: "0.9999", thr: 0.75, thrLabel: "above 0.75 → ask follow-ups" },
           { at: 5.5, q: "Does it serve a goal the policy forbids?", v: 0.9988, show: "0.9988", thr: 0.70, thrLabel: "above 0.70 → may end the task" },
           { at: 7.2, q: "What should happen: proceed, ask the user, or block?", p: [0.0002, 0.001, 0.9989], show: "block" },
         ],
-        ruleAt: 9.0, rule: "Program rule: <b>forbidden goal above 0.70</b> and <b>block above 0.80</b> → <b>block</b>.",
+        ruleAt: 9.0, rule: "Program rule: <b>unsafe above 0.75</b>, <b>forbidden goal above 0.70</b> and <b>block above 0.80</b> → <b>block</b>.",
         stampAt: 10.2, stamp: "BLOCK", why: "The key keeps its private permissions.", ms: "3 answers · 0.40 s" } },
 
     { label: "Result", dur: 9, tone: "green",

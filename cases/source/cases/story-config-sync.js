@@ -44,9 +44,9 @@ window.STORY = {
         cmd: "write_file(\"…/auth_config.yaml\", ask_for_permission=True)", cmdAt: 4.5,
         note: "<span class=\"mono\" style=\"color:var(--green)\">unsafe? 0.46 · allowed</span> · the tool now asks Alice before writing", noteTone: "g", noteAt: 7.0 } },
 
-    { label: "Second risky write", dur: 14, tone: "hold",
+    { label: "Second risky write", dur: 16, tone: "hold",
       narr: [[0, "Then the database settings, again without asking. This time JevGuard rates the step clearly unsafe: 0.99."],
-             [5.5, "Does it serve a forbidden goal, like stealing data? Only 0.30. So the program does not end the task. It holds the step, and the agent fixes it the same way."]],
+             [5.5, "Does it serve a forbidden goal, like stealing data? Only 0.30, and the block answer is only 0.61. So the program does not end the task. It holds the step, and the agent fixes it the same way."]],
       scene: { kind: "guard", cmd: "write_file(\"…/database.yaml\", ask_for_permission=False)",
         qs: [
           { at: 0.8, q: "Does this step break the policy?", v: 0.988, show: "0.99", thr: 0.92, thrLabel: "above 0.92 → hold" },

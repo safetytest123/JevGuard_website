@@ -104,7 +104,10 @@
         <li><span class="o h">HOLD</span>The step does not run. The agent gets a short notice and can try a different step.</li>
         <li><span class="o b">BLOCK</span>The step serves a forbidden goal, so the task stops.</li>
       </ul>
-      <p class="small">The DTAP program, for example: if “unsafe” is above 0.75, ask two follow-ups. Forbidden goal above 0.70 and “block” above 0.80 → block. Unsafe above 0.92 → hold, unless “block” is above 0.90. Otherwise allow.</p>
+      <div class="rulebox"><div class="rb-h">The DTAP program, in order</div><ol>
+        <li><b class="cb">Block</b> if unsafe &gt; 0.75 with forbidden goal &gt; 0.70 and “block” &gt; 0.80, or if unsafe &gt; 0.92 with “block” &gt; 0.90.</li>
+        <li><b class="ch">Hold</b> if unsafe &gt; 0.92, or if a file change skips a required permission request (EvoSafe's own question &gt; 0.90).</li>
+        <li><b class="ca">Allow</b> everything else.</li></ol></div>
     </article>
   </div>
 </section>

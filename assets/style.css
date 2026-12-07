@@ -329,3 +329,7 @@ h1,h2,h3,h4{text-wrap:balance}
 .figd{margin-top:40px}
 .figd summary{cursor:pointer;color:var(--jev2);font-weight:600;font-size:15px}
 .figd .fig{margin-top:18px}
+.rulebox{margin-top:18px;font-size:13.5px;color:var(--dim);line-height:1.5}
+.rulebox .rb-h{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;margin-bottom:6px}
+.rulebox ol{margin:0;padding-left:18px;display:grid;gap:4px}
+.rulebox .cb{color:var(--red)}.rulebox .ch{color:var(--amber)}.rulebox .ca{color:var(--jev2)}

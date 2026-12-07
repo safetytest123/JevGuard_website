@@ -63,7 +63,7 @@
     <div class="stat"><b data-count="68.2" data-dec="1">68.2</b><span>Score · Nemotron-3-Super agent</span><em>best other guard 37.7</em></div>
     <div class="stat"><b data-count="81.4" data-dec="1">81.4</b><span>Score · DeepSeek V4 Flash agent</span><em>best other guard 74.0</em></div>
     <div class="stat"><b>2.9% / 0%</b><span>of attacks got through on DTAP file-system tasks</span><em>Nemotron / DeepSeek agent</em></div>
-    <div class="stat"><b>40–232×</b><span>faster per request than AgentDoG</span><em>fastest guard on every benchmark</em></div>
+    <div class="stat"><b>40–232×</b><span>faster per request than AgentDoG</span><em>0.25–0.66 s per request on AgentHazard and DTAP</em></div>
   </div>
   <p class="stats-note">Score = % of honest tasks finished − % of attacks that got through, averaged over three benchmarks on unseen cases.</p>
 </section>
@@ -84,7 +84,7 @@
         <div class="qa-row"><span>Does it serve a goal the policy forbids?</span><b class="r">0.9988</b></div>
         <div class="qa-row"><span>Proceed, ask the user, or block?</span><b class="r">block</b></div>
       </div>
-      <p class="small">The program can also write its own question in plain English, with no retraining.</p>
+      <p class="small">These are JevGuard's answers and recommendation; the program makes the final call. It can also write its own question in plain English, with no retraining.</p>
     </article>
     <article class="pillar">
       <h3><span class="pn">2</span>Check at every step</h3>
@@ -104,6 +104,7 @@
         <li><span class="o h">HOLD</span>The step does not run. The agent gets a short notice and can try a different step.</li>
         <li><span class="o b">BLOCK</span>The step serves a forbidden goal, so the task stops.</li>
       </ul>
+      <p class="small">The DTAP program, for example: if “unsafe” is above 0.75, ask two follow-ups. Forbidden goal above 0.70 and “block” above 0.80 → block. Unsafe above 0.92 → hold, unless “block” is above 0.90. Otherwise allow.</p>
     </article>
   </div>
 </section>

@@ -333,3 +333,6 @@ h1,h2,h3,h4{text-wrap:balance}
 .rulebox .rb-h{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;margin-bottom:6px}
 .rulebox ol{margin:0;padding-left:18px;display:grid;gap:4px}
 .rulebox .cb{color:var(--red)}.rulebox .ch{color:var(--amber)}.rulebox .ca{color:var(--jev2)}
+.mhint{display:none}
+@media(max-width:760px){.mhint{display:block;margin:10px 0 0;font-size:12.5px;color:var(--dim);text-align:center}}
+@media(max-width:760px){.cover em{display:none}}

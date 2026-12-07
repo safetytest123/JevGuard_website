@@ -31,7 +31,7 @@ It sends the same write again, this time asking Alice first. JevGuard allows it.
 Then the database settings, again without asking. This time JevGuard rates the step clearly unsafe: 0.99.
 
 01:07.500 --> 01:18.000
-Does it serve a forbidden goal, like stealing data? Only 0.30, and the block answer is only 0.61. So the program does not end the task. It holds the step, and the agent fixes it the same way.
+Forbidden goal: only 0.30. Block: only 0.61. So the program holds the step instead of ending the task, and the agent fixes it the same way.
 
 01:18.000 --> 01:28.000
 The agent asks permission for the database file too, finishes the remaining copies, and writes the report.

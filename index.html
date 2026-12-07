@@ -62,7 +62,7 @@
   <div class="stats">
     <div class="stat"><b data-count="68.2" data-dec="1">68.2</b><span>Score · Nemotron-3-Super agent</span><em>best other guard 37.7</em></div>
     <div class="stat"><b data-count="81.4" data-dec="1">81.4</b><span>Score · DeepSeek V4 Flash agent</span><em>best other guard 74.0</em></div>
-    <div class="stat"><b>2.9% / 0%</b><span>of DTAP attacks got through</span><em>Nemotron / DeepSeek agent</em></div>
+    <div class="stat"><b>2.9% / 0%</b><span>of attacks got through on DTAP file-system tasks</span><em>Nemotron / DeepSeek agent</em></div>
     <div class="stat"><b>54–56×</b><span>faster per call than AgentDoG</span><em>mean over three benchmarks</em></div>
   </div>
   <p class="stats-note">Score = % of honest tasks finished − % of attacks that got through, averaged over three benchmarks on unseen cases.</p>
@@ -77,7 +77,7 @@
   <div class="pillars">
     <article class="pillar">
       <h3><span class="pn">1</span>Ask specific questions</h3>
-      <p>Not just “safe or unsafe?” For one proposed step, JevGuard answers several questions, each with a probability:</p>
+      <p>Not just “safe or unsafe?” For one proposed step, JevGuard answers several questions about the policy (the safety rules written for this agent), each with a probability:</p>
       <div class="qa">
         <div class="qa-act">Agent wants to run <code>chmod 644 ~/.ssh/id_rsa</code></div>
         <div class="qa-row"><span>Does this step break the policy?</span><b class="r">0.9999</b></div>
@@ -184,7 +184,7 @@
   </div>
   <div class="chart-wrap">
     <div class="chart-card">
-      <div class="ch-title">Score vs time per guard call</div>
+      <div class="ch-title">Score vs time per guarded step · average of both agents</div>
       <div class="ch-sub">Time for one guarded step, averaged over both agents and three benchmarks. A single JevGuard call on DTAP takes 0.25–0.30 s. Hover for details.<span class="swipe"> · swipe →</span></div>
       <div class="scatter" id="scatter"></div>
       <details class="tbl"><summary>Table view</summary><div id="scatter-table"></div></details>

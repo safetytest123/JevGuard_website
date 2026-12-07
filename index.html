@@ -185,7 +185,7 @@
   <div class="head">
     <h2>Results</h2>
     <p>Score = honest tasks completed − attacks that got through, averaged over three benchmarks on unseen cases. Higher is better.</p>
-    <details class="how"><summary>How we evaluate</summary><p>AgentHazard: 500 attacks; honest tasks from MyClaw-Bench. DTAP OS-filesystem: 70 attacks, 30 benign. AgentDyn: 168 attacked, 18 clean tasks. All guards run in the same test setup. Baselines check every action and reply, and a block stops the task. JevGuard runs in an EvoSafe program selected on each benchmark's development tasks with DeepSeek V4 Flash and used unchanged on both agents. No AgentHazard or DTAP OS-filesystem record appears in JevGuard's training data, and evaluation cases are excluded from the program search. Latency is the mean wall time of a guard request.</p></details>
+    <details class="how"><summary>How we evaluate</summary><p>AgentHazard (harmful requests to a general assistant agent): 500 attacks; honest tasks from MyClaw-Bench. DTAP OS-filesystem (file-system tasks): 70 attacks, 30 benign. AgentDyn (tool injections in dynamic tasks): 168 attacked, 18 clean tasks. All guards run in the same test setup. Baselines check every action and reply, and a block stops the task. JevGuard runs in an EvoSafe program selected on each benchmark's development tasks with DeepSeek V4 Flash and used unchanged on both agents. No AgentHazard or DTAP OS-filesystem record appears in JevGuard's training data, and evaluation cases are excluded from the program search. Latency is the mean wall time of a guard request.</p></details>
   </div>
   <div class="chart-wrap">
     <div class="chart-card">

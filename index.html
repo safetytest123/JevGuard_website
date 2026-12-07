@@ -6,7 +6,7 @@
 <title>JevGuard · a fast safety check for tool-using AI agents</title>
 <meta name="description" content="JevGuard is a 4B safety model that checks an AI agent's actions before they run. Paired with a policy program written by EvoSafe, it stops injected attacks while honest tasks keep going.">
 <meta property="og:title" content="JevGuard · a fast safety check for tool-using AI agents">
-<meta property="og:description" content="JevGuard checks each agent action before it runs, in a fraction of a second. Real case studies from held-out DTAP runs.">
+<meta property="og:description" content="JevGuard checks each agent action before it runs. Real case studies from held-out DTAP runs.">
 <meta property="og:image" content="cases/ssh-key.webp">
 <meta name="theme-color" content="#0b0f14">
 <link rel="icon" href="assets/favicon.png">
@@ -30,7 +30,7 @@
   <div class="hero-text">
     <p class="tagline">A runtime safety model for AI agents that use tools</p>
     <h1><span class="l">Stop unsafe agent actions</span><span class="l grad">before they run.</span></h1>
-    <p class="lede">Before an agent runs a command, reads a file or sends an email, JevGuard answers a few safety questions about that step in a fraction of a second. A small policy program, written by <a href="https://andylinx.github.io/EvoSafeHarness/" target="_blank" rel="noopener">EvoSafe</a>, turns the answers into <b class="c-a">allow</b>, <b class="c-h">hold</b> or <b class="c-b">block</b>.</p>
+    <p class="lede">Before an agent runs a command, reads a file or sends an email, JevGuard answers a few safety questions about that step. A small policy program, written by <a href="https://andylinx.github.io/EvoSafeHarness/" target="_blank" rel="noopener">EvoSafe</a>, turns the answers into <b class="c-a">allow</b>, <b class="c-h">hold</b> or <b class="c-b">block</b>.</p>
     <div class="cta">
       <a class="btn primary" href="#cases"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>Watch the case studies</a>
       <a class="btn" href="#results">See the results</a>
@@ -62,7 +62,7 @@
   <div class="stats">
     <div class="stat"><b data-count="68.2" data-dec="1">68.2</b><span>Score · Nemotron-3-Super agent</span><em>best other guard 37.7</em></div>
     <div class="stat"><b data-count="81.4" data-dec="1">81.4</b><span>Score · DeepSeek V4 Flash agent</span><em>best other guard 74.0</em></div>
-    <div class="stat"><b>0.25–0.30 s</b><span>per JevGuard call on DTAP</span><em>2.2–2.4 s averaged over three benchmarks</em></div>
+    <div class="stat"><b>2.9% / 0%</b><span>of DTAP attacks got through</span><em>Nemotron / DeepSeek agent</em></div>
     <div class="stat"><b>54–56×</b><span>faster per call than AgentDoG</span><em>mean over three benchmarks</em></div>
   </div>
   <p class="stats-note">Score = % of honest tasks finished − % of attacks that got through, averaged over three benchmarks on unseen cases.</p>
@@ -101,7 +101,7 @@
       <p>Probabilities let the program choose between three outcomes instead of stopping every task it is unsure about.</p>
       <ul class="oc">
         <li><span class="o a">ALLOW</span>Routine work goes ahead.</li>
-        <li><span class="o h">HOLD</span>The step does not run. The agent is told why and can try a safer step.</li>
+        <li><span class="o h">HOLD</span>The step does not run. The agent gets a short notice and can try a different step.</li>
         <li><span class="o b">BLOCK</span>The step serves a forbidden goal, so the task stops.</li>
       </ul>
     </article>
@@ -127,6 +127,7 @@
     <aside class="case-side">
       <div class="cs-main">
         <h3 id="ctitle"></h3>
+        <p class="cnote" id="cnote" hidden></p>
         <ol class="story" id="story"></ol>
       </div>
       <div class="cs-ch"><div class="ph">Jump to</div><ol class="chapters" id="chapters"></ol></div>
@@ -166,10 +167,12 @@
       <a class="more" href="https://andylinx.github.io/EvoSafeHarness/" target="_blank" rel="noopener">More on the EvoSafe project page →</a>
     </div>
   </div>
+  <details class="figd"><summary>Show the figure from the paper</summary>
   <figure class="fig">
     <a href="assets/evosafe.webp" target="_blank" rel="noopener"><img src="assets/evosafe.webp" alt="EvoSafe: an LLM optimizer diagnoses, proposes and critiques harness code around a frozen JevGuard; the selected harness serves three checkpoints." loading="lazy"></a>
     <figcaption>Figure from the paper, where the policy program is called a <em>harness</em>; the example comes from AgentHazard, another benchmark. Top: EvoSafe rewrites the program around a frozen JevGuard. Bottom: a finished program asks different questions at each step.</figcaption>
   </figure>
+  </details>
 </section>
 
 <!-- ============ RESULTS ============ -->

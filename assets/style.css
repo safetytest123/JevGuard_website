@@ -325,3 +325,7 @@ h1,h2,h3,h4{text-wrap:balance}
 .cover em{margin-bottom:0}
 @media(max-width:760px){.cover{padding:0 6% 0 0}.cover em{margin-bottom:0}}
 @media(max-width:760px){.hero-vis .lane-l{display:none}}
+.cnote{margin:12px 0 0;padding:10px 14px;border-left:3px solid var(--amber);background:rgba(245,177,76,.07);color:var(--body);font-size:14.5px;line-height:1.5;border-radius:0 8px 8px 0}
+.figd{margin-top:40px}
+.figd summary{cursor:pointer;color:var(--jev2);font-weight:600;font-size:15px}
+.figd .fig{margin-top:18px}

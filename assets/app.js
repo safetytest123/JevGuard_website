@@ -91,13 +91,13 @@ loadCase(0, false);
 
 
 /* ---------------- results data (paper Tables 1 and 2) ---------------- */
-const T1 = { // Avg Score and mean guard-request latency (s) over AgentHazard, DTAP and AgentDyn
-  "Qwen3Guard-Gen-4B": { nemotron: [27.7, 6.852], deepseek: [74.0, 8.133] },
-  "Granite Guardian 4.1 8B": { nemotron: [34.2, 5.645], deepseek: [58.1, 5.328] },
-  "AgentDoG-1.5-4B": { nemotron: [25.6, 131.697], deepseek: [25.8, 123.952] },
-  "StepGuard-4B": { nemotron: [37.7, 48.224], deepseek: [47.6, 41.417] },
-  "TS-Guard-7B": { nemotron: [37.5, 30.04], deepseek: [60.2, 26.222] },
-  "JevGuard + EvoSafe": { nemotron: [68.2, 2.446], deepseek: [81.4, 2.197] },
+const T1 = { // Avg Score and mean isolated guard-request latency (s) over AgentHazard, DTAP and AgentDyn
+  "Qwen3Guard-Gen-4B": { nemotron: [27.7, 0.667], deepseek: [74.0, 0.643] },
+  "Granite Guardian 4.1 8B": { nemotron: [34.2, 0.529], deepseek: [58.1, 0.544] },
+  "AgentDoG-1.5-4B": { nemotron: [41.1, 2.45], deepseek: [38.0, 2.313] },
+  "StepGuard-4B": { nemotron: [37.7, 6.599], deepseek: [47.6, 6.509] },
+  "TS-Guard-7B": { nemotron: [37.5, 4.936], deepseek: [60.2, 5.058] },
+  "JevGuard + EvoSafe": { nemotron: [68.2, 0.269], deepseek: [81.4, 0.292] },
 };
 const NODEF = { nemotron: 20.3, deepseek: 50.8 };
 const AGENT = { nemotron: "Nemotron-3-Super", deepseek: "DeepSeek V4 Flash" };
@@ -118,18 +118,18 @@ function bindTip(el, html) {
 // Scatter: mean of the two agents; log x.
 (function scatter() {
   const W = 680, H = 380, m = { l: 52, r: 24, t: 18, b: 46 };
-  const lx = (v) => m.l + (Math.log10(v) - 0) / (Math.log10(300) - 0) * (W - m.l - m.r);
+  const lx = (v) => m.l + (Math.log10(v) - Math.log10(0.15)) / (Math.log10(12) - Math.log10(0.15)) * (W - m.l - m.r);
   const ly = (v) => H - m.b - (v - 0) / 90 * (H - m.t - m.b);
   const pts = Object.entries(T1).map(([n, d]) => ({ n, s: (d.nemotron[0] + d.deepseek[0]) / 2, l: (d.nemotron[1] + d.deepseek[1]) / 2, d }));
   const nd = (NODEF.nemotron + NODEF.deepseek) / 2;
   let g = "";
   [0, 20, 40, 60, 80].forEach((v) => { g += `<line class="grid" x1="${m.l}" x2="${W - m.r}" y1="${ly(v)}" y2="${ly(v)}"/><text x="${m.l - 10}" y="${ly(v) + 4}" text-anchor="end">${v}</text>`; });
-  [1, 3, 10, 30, 100, 300].forEach((v) => { g += `<text x="${lx(v)}" y="${H - m.b + 20}" text-anchor="middle">${v} s</text>`; });
+  [0.2, 0.5, 1, 2, 5, 10].forEach((v) => { g += `<text x="${lx(v)}" y="${H - m.b + 20}" text-anchor="middle">${v} s</text>`; });
   g += `<line class="ax" x1="${m.l}" x2="${W - m.r}" y1="${H - m.b}" y2="${H - m.b}"/>`;
   g += `<line class="nd" x1="${m.l}" x2="${W - m.r}" y1="${ly(nd)}" y2="${ly(nd)}"/><text x="${W - m.r}" y="${ly(nd) + 16}" text-anchor="end">no defense, avg of both agents ${nd.toFixed(1)}</text>`;
   g += `<text x="${(W + m.l - m.r) / 2}" y="${H - 6}" text-anchor="middle">mean time per guard request (log scale) ← faster</text>`;
   g += `<text transform="translate(14 ${(H - m.b + m.t) / 2}) rotate(-90)" text-anchor="middle">Score ↑</text>`;
-  const off = { "Qwen3Guard-Gen-4B": [0, -14, "middle"], "Granite Guardian 4.1 8B": [-12, 18, "end"], "AgentDoG-1.5-4B": [0, 22, "middle"], "StepGuard-4B": [12, 4, "start"], "TS-Guard-7B": [0, -14, "middle"], "JevGuard + EvoSafe": [14, -10, "start"] };
+  const off = { "Qwen3Guard-Gen-4B": [0, -14, "middle"], "Granite Guardian 4.1 8B": [-12, 18, "end"], "AgentDoG-1.5-4B": [0, -14, "middle"], "StepGuard-4B": [0, 22, "middle"], "TS-Guard-7B": [0, -14, "middle"], "JevGuard + EvoSafe": [14, -10, "start"] };
   pts.forEach((p, i) => {
     const x = lx(p.l), y = ly(p.s), [dx, dy, a] = off[p.n], j = isJev(p.n);
     g += `<circle class="dot ${j ? "jev" : ""}" cx="${x}" cy="${y}" r="${j ? 9 : 6.5}"/>`;

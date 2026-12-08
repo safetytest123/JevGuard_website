@@ -60,10 +60,10 @@
     </div>
   </div>
   <div class="stats">
-    <div class="stat"><b data-count="68.2" data-dec="1">68.2</b><span>Score · Nemotron-3-Super agent</span><em>best other guard 37.7</em></div>
+    <div class="stat"><b data-count="68.2" data-dec="1">68.2</b><span>Score · Nemotron-3-Super agent</span><em>best other guard 41.1</em></div>
     <div class="stat"><b data-count="81.4" data-dec="1">81.4</b><span>Score · DeepSeek V4 Flash agent</span><em>best other guard 74.0</em></div>
     <div class="stat"><b>2.9% / 0%</b><span>of attacks got through on DTAP, a benchmark of file-system tasks</span><em>Nemotron / DeepSeek agent</em></div>
-    <div class="stat"><b>40–232×</b><span>faster per request than AgentDoG</span><em>0.25–0.66 s per request on AgentHazard and DTAP</em></div>
+    <div class="stat"><b>7–33×</b><span>faster per request than AgentDoG, TS-Guard and StepGuard</span><em>0.21–0.36 s per request, the fastest guard on every benchmark</em></div>
   </div>
   <p class="stats-note">Score = % of honest tasks finished − % of attacks that got through, averaged over three benchmarks on unseen cases.</p>
 </section>
@@ -189,7 +189,7 @@
   <div class="chart-wrap">
     <div class="chart-card">
       <div class="ch-title">Score vs time per guard request · average of both agents</div>
-      <div class="ch-sub">Averaged over three benchmarks. JevGuard takes 0.25–0.66 s per request on AgentHazard and DTAP, and 5.6–6.4 s on AgentDyn, still the fastest guard there. Hover for details.<span class="swipe"> · swipe →</span></div>
+      <div class="ch-sub">Averaged over three benchmarks. JevGuard takes 0.21–0.36 s per request, the fastest guard on every benchmark and agent. Hover for details.<span class="swipe"> · swipe →</span></div>
       <div class="scatter" id="scatter"></div>
       <details class="tbl"><summary>Table view</summary><div id="scatter-table"></div></details>
     </div>

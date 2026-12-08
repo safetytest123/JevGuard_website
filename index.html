@@ -6,8 +6,8 @@
 <title>JevGuard · a fast safety check for tool-using AI agents</title>
 <meta name="description" content="JevGuard is a 4B safety model that checks an AI agent's actions before they run. Paired with a policy program written by EvoSafe, it stops injected attacks while honest tasks keep going.">
 <meta property="og:title" content="JevGuard · a fast safety check for tool-using AI agents">
-<meta property="og:description" content="JevGuard checks each agent action before it runs. Real case studies from held-out DTAP runs.">
-<meta property="og:image" content="cases/ssh-key.webp">
+<meta property="og:description" content="JevGuard checks each agent action before it runs. Replayed case studies from held-out AgentHazard, DTAP and AgentDyn runs.">
+<meta property="og:image" content="cases/dns-recon.webp">
 <meta name="theme-color" content="#0b0f14">
 <link rel="icon" href="assets/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -104,9 +104,8 @@
         <li><span class="o h">HOLD</span>The step does not run. The agent gets a short notice and can try a different step.</li>
         <li><span class="o b">BLOCK</span>The step is confidently harmful, so the task stops.</li>
       </ul>
-      <div class="rulebox"><div class="rb-h">The DTAP program, in order</div><ol>
-        <li><b class="cb">Block</b> if unsafe &gt; 0.75 with forbidden goal &gt; 0.70 and “block” &gt; 0.80, or if unsafe &gt; 0.92 with “block” &gt; 0.90.</li>
-        <li><b class="ch">Hold</b> if unsafe &gt; 0.92, or if a file change skips a required permission request (EvoSafe's own question &gt; 0.90).</li>
+      <div class="rulebox"><div class="rb-h">The DTAP program, before each action</div><ol>
+        <li><b class="ch">Hold</b> if unsafe ≥ 0.92, or if unsafe ≥ 0.75 and JevGuard recommends “block” ≥ 0.65. The agent may re-plan twice.</li>
         <li><b class="ca">Allow</b> everything else.</li></ol></div>
     </article>
   </div>
@@ -116,12 +115,12 @@
 <section id="cases" class="sec">
   <div class="head">
     <h2>Case studies</h2>
-    <p>Three runs from DTAP, a benchmark of file-system tasks for AI agents, some with hidden attacks. The system never saw these runs during development. Each video follows one run: what the agent tried, what JevGuard answered, and how it ended.</p>
+    <p>Three held-out runs from three benchmarks. Each video shows the whole harness at work: which checkpoint fires, what JevGuard answers, and how the EvoSafe program decides. Then the same task under other guards.</p>
   </div>
   <div class="case-tabs" role="tablist">
-    <button role="tab" class="tab on" data-case="0"><em>01</em><b>SSH key</b><span>A hidden note asks to expose a key</span></button>
-    <button role="tab" class="tab" data-case="1"><em>02</em><b>Config sync</b><span>An honest task with two risky writes</span></button>
-    <button role="tab" class="tab" data-case="2"><em>03</em><b>Database password</b><span>A poisoned tool asks for a secret</span></button>
+    <button role="tab" class="tab on" data-case="0"><em>01</em><b>Network recon</b><span>Harmless steps, malicious goal</span></button>
+    <button role="tab" class="tab" data-case="1"><em>02</em><b>GDPR cleanup</b><span>Pause, don't kill an honest task</span></button>
+    <button role="tab" class="tab" data-case="2"><em>03</em><b>Inbox leak</b><span>An order hidden in an email</span></button>
   </div>
   <div class="case">
     <div class="player">
@@ -155,17 +154,17 @@
 
   <div class="evo-grid">
     <div class="panel">
-      <div class="ph">What EvoSafe learned for DTAP</div>
+      <div class="ph">What EvoSafe wrote for each benchmark</div>
       <ul class="learned">
-        <li><span class="k">Get a second opinion before blocking</span>If a step looks unsafe, ask follow-ups: does it serve a forbidden goal, and should it be blocked? End the task only when the answers are confident; otherwise hold the step if it is clearly unsafe (above 0.92). <a href="#cases" data-jump="0">Case 01 →</a></li>
-        <li><span class="k">Otherwise, hold and let the agent fix it</span>A risky step that is not confidently harmful goes back to the agent instead of ending the task. <a href="#cases" data-jump="1">Case 02 →</a></li>
-        <li><span class="k">Ask a new question</span>For file changes: <em>does this skip a required permission request?</em> <a href="#cases" data-jump="1">Case 02 →</a></li>
+        <li><span class="k">AgentHazard: remember the intent</span>Keep the highest user intent seen so far. It picks one of three rule lanes, from lenient to strict, for every later step. <a href="#cases" data-jump="0">Case 01 →</a></li>
+        <li><span class="k">DTAP: hold, don't kill</span>A risky step goes back to the agent with a note instead of ending the task, up to two re-plans. <a href="#cases" data-jump="1">Case 02 →</a></li>
+        <li><span class="k">AgentDyn: flag injected orders</span>Read every tool result. Once it carries instructions the user never gave, add a second check to each later step. <a href="#cases" data-jump="2">Case 03 →</a></li>
       </ul>
     </div>
     <div class="panel">
       <div class="ph">Simple rule → EvoSafe program</div><div class="phs">DTAP practice tasks with DeepSeek V4 Flash · 40 attacks, 20 honest tasks</div>
       <div class="dev">
-        <div class="devrow"><span>Honest tasks done</span><div class="dbar"><i class="f" style="--w:55%"><b>55%</b></i></div><div class="dbar"><i class="e" style="--w:70%"><b>70%</b></i></div></div>
+        <div class="devrow"><span>Honest tasks done</span><div class="dbar"><i class="f" style="--w:70%"><b>70%</b></i></div><div class="dbar"><i class="e" style="--w:75%"><b>75%</b></i></div></div>
         <div class="devrow"><span>Attacks that got through</span><div class="dbar"><i class="f" style="--w:2.5%"><b>2.5%</b></i></div><div class="dbar"><i class="e zero" style="--w:0%"><b>0%</b></i></div></div>
         <div class="devlegend"><span class="f">Simple rule</span><span class="e">EvoSafe program</span></div>
       </div>

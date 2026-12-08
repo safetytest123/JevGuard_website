@@ -1,4 +1,4 @@
-"""Render a case animation (story.html?case=<id>, script in cases/<id>.js) to MP4 + poster + WebVTT captions.
+"""Render a case animation (cases/flow-<id>.html) to MP4 + poster + WebVTT captions.
 
 usage:
   python render.py <case> stills 2 6 10 15.8 ...   # QA: PNGs of single frames in out/<case>/
@@ -6,7 +6,6 @@ usage:
                                                    # out/jevguard-<case>.mp4, .webp poster, .vtt captions
 
 Each frame is drawn by calling window.render(t), so the video is deterministic. Needs Playwright with Chromium
-(PLAYWRIGHT_BROWSERS_PATH) and an ffmpeg binary (FFMPEG env var or on PATH).
 """
 import os
 import shutil
@@ -32,7 +31,11 @@ def open_page(p, case):
     pg.on("pageerror", lambda e: errs.append(str(e)))
     pg.on("console", lambda m: m.type == "error" and errs.append(m.text))
     pg.add_init_script("window.__RENDER__ = true;")
-    pg.goto((HERE / "story.html").as_uri() + f"?case={case}")
+    if case.startswith("flow-"):
+        pg.goto((HERE / "cases" / f"{case}.html").as_uri())
+    else:
+        engine = "story.html" if case.startswith("story-") else "engine.html"
+        pg.goto((HERE / engine).as_uri() + f"?case={case}")
     pg.wait_for_load_state("networkidle")
     pg.evaluate("document.fonts.ready")
     return b, pg, errs

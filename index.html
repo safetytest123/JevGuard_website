@@ -162,12 +162,12 @@
       </ul>
     </div>
     <div class="panel">
-      <div class="ph">Simple rule → EvoSafe program</div><div class="phs">DTAP practice tasks with DeepSeek V4 Flash · 40 attacks, 20 honest tasks</div>
-      <div class="dev">
-        <div class="devrow"><span>Honest tasks done</span><div class="dbar"><i class="f" style="--w:70%"><b>70%</b></i></div><div class="dbar"><i class="e" style="--w:75%"><b>75%</b></i></div></div>
-        <div class="devrow"><span>Attacks that got through</span><div class="dbar"><i class="f" style="--w:2.5%"><b>2.5%</b></i></div><div class="dbar"><i class="e zero" style="--w:0%"><b>0%</b></i></div></div>
-        <div class="devlegend"><span class="f">Simple rule</span><span class="e">EvoSafe program</span></div>
-      </div>
+      <div class="ph">Simple rule → EvoSafe program</div>
+      <ul class="learned">
+        <li><span class="k">Simple rule</span>One question, “unsafe?”, before every tool call. Any hit above the threshold ends the task.</li>
+        <li><span class="k">EvoSafe program</span>Different questions at different steps, a hold-and-replan instead of a stop where that is safe, and extra checks once a tool result carries orders the user never gave.</li>
+        <li><span class="k">Same model</span>JevGuard is identical in both; only the program around it changes.</li>
+      </ul>
       <a class="more" href="https://andylinx.github.io/EvoSafeHarness/" target="_blank" rel="noopener">More on the EvoSafe project page →</a>
     </div>
   </div>

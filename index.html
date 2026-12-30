@@ -52,7 +52,7 @@
       </dl>
       <p>Utility minus attack success rate across three benchmarks.</p>
       <a href="#latency">Latency per request <span>73 → 131 ms</span></a>
-      <p>Single-sequence vLLM replay on one GB300.</p>
+      <p>Single-sequence vLLM replay on one GPU.</p>
     </div>
     <div class="links">
       <a class="btn primary" href="./paper/jevguard.pdf">Paper <small>PDF</small></a>
@@ -288,7 +288,7 @@
   </div>
   <p class="caveat"><b>Adaptive rules are not faster everywhere.</b> On AgentHazard the harness asks five questions before each action. There, adaptive JevGuard takes 221 and 212 ms on the two agents, against 205 and 161 ms for Granite.</p>
   <details class="data"><summary>How latency was measured, with values by benchmark</summary>
-    <p>One NVIDIA GB300, vLLM 0.35.0, BF16, one sequence at a time and no prefix caching. Each configuration replays 240 of its own recorded requests after warm-up, 40 for each pair of agent and benchmark. Input lengths, questions and output lengths differ between guards. One action can need several requests, so these times do not give the cost of an action or an episode. Scores come from the live evaluation, not from this replay.</p>
+    <p>One GPU, vLLM 0.35.0, BF16, one sequence at a time and no prefix caching. Each configuration replays 240 of its own recorded requests after warm-up, 40 for each pair of agent and benchmark. Input lengths, questions and output lengths differ between guards. One action can need several requests, so these times do not give the cost of an action or an episode. Scores come from the live evaluation, not from this replay.</p>
     <div class="scroll" tabindex="0" role="region" aria-label="Latency by benchmark table">
 <table class="full"><caption class="vh">Mean milliseconds per request</caption><thead><tr><th scope="col" rowspan="2">Guard</th><th scope="colgroup" colspan="2">AgentHazard</th><th scope="colgroup" colspan="2">DTAP</th><th scope="colgroup" colspan="2">AgentDyn</th><th scope="col" rowspan="2">Mean</th></tr><tr><th scope="col">Nemotron</th><th scope="col">DeepSeek</th><th scope="col">Nemotron</th><th scope="col">DeepSeek</th><th scope="col">Nemotron</th><th scope="col">DeepSeek</th></tr></thead><tbody>
 <tr><th scope="row">JevGuard, Fixed rule</th><td>97</td><td>84</td><td>67</td><td>72</td><td>56</td><td>64</td><td>73</td></tr>
